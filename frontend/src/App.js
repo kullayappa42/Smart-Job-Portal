@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
+import Home from './pages/Home';
 
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -20,13 +21,21 @@ import AdminCompanies from './pages/AdminCompanies';
 import AdminUsers from './pages/AdminUsers';
 
 import './styles/global.css';
-
 function HomeRedirect() {
   const { user, loading } = useAuth();
-  if (loading) return <div className="loading-state">Loading…</div>;
-  if (!user) return <Navigate to="/login" replace />;
-  if (user.role === 'STUDENT') return <Navigate to="/jobs" replace />;
-  if (user.role === 'RECRUITER') return <Navigate to="/recruiter/dashboard" replace />;
+
+  if (loading)
+    return <div className="loading-state">Loading...</div>;
+
+  if (!user)
+    return <Home />;
+
+  if (user.role === 'STUDENT')
+    return <Navigate to="/jobs" replace />;
+
+  if (user.role === 'RECRUITER')
+    return <Navigate to="/recruiter/dashboard" replace />;
+
   return <Navigate to="/admin/dashboard" replace />;
 }
 
